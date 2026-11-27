@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in | Restova</title>
+    <link rel="icon" href="icons/rlogo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="shell">
+
+    <section class="brand">
+        <div class="brand-top">
+            <img src="icons/rlogo.svg" alt="Restova logo">
+            <span>RESTOVA</span>
+        </div>
+
+        <div class="brand-copy">
+            <h1>Run your restaurant with clarity.</h1>
+            <p>Sales, menu, inventory, and expenses in one place, so you always know how the business is doing.</p>
+
+            <div class="point">
+                <span class="point-icon"><img src="icons/expenses.svg" alt=""></span>
+                Track sales, expenses, and net income
+            </div>
+            <div class="point">
+                <span class="point-icon"><img src="icons/stock.svg" alt=""></span>
+                Monitor ingredients and low stock
+            </div>
+            <div class="point">
+                <span class="point-icon"><img src="icons/orders.svg" alt=""></span>
+                Process orders quickly at the counter
+            </div>
+        </div>
+
+        <div class="brand-foot">&copy; 2026 Restova &middot; Restaurant Management System</div>
+    </section>
+
+    <section class="form-side">
+        <div class="card">
+            <h2>Sign in</h2>
+            <p class="sub">Enter your Restova account details to continue.</p>
+
+            <form onsubmit="return checkLogin()">
+                <label for="username">Username</label>
+                <div class="field">
+                    <img src="icons/user.svg" alt="">
+                    <input type="text" id="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Enter your username" autofocus>
+                </div>
+
+                <label for="password">Password</label>
+                <div class="field password">
+                    <img src="icons/lock.svg" alt="">
+                    <input type="password" id="password" autocomplete="current-password" placeholder="Enter your password">
+                    <button type="button" class="show-btn" onclick="togglePassword()"><span id="toggleText">Show</span></button>
+                </div>
+
+                <div class="row">
+                    <label><input type="checkbox" id="rememberMe"> Remember username</label>
+                </div>
+
+                <button type="submit" class="btn" id="signInButton">Sign in</button>
+                <div class="err" id="loginMessage"></div>
+            </form>
+
+            <div class="note">Need an account? Ask the Admin to create one for you.</div>
+        </div>
+    </section>
+
+</div>
+
+<script src="login.js"></script>
+</body>
+</html>
