@@ -537,6 +537,7 @@ function completeOrder() {
     var data = {
         customer: el("orderCustomer").value.trim(),
         paymentMethod: el("paymentMethod").value,
+        email: el("receiptEmail").value.trim(),
         amountPaid: paid,
         items: items
     };
@@ -550,6 +551,7 @@ function completeOrder() {
         el("orderCustomer").value = "";
         el("orderQty").value = 1;
         el("amountPaid").value = "";
+        el("receiptEmail").value = "";
         loadOrders();
     });
 }
@@ -1060,7 +1062,7 @@ var lineChart = null;
 var donutChart = null;
 var barChart = null;
 var barMode = "month";
-var chartColors = ["#2f5d2e", "#6aa83a", "#f59e4b", "#d64545", "#8cc152", "#94a39a"];
+var chartColors = ["#f78e55", "#97663e", "#55150d", "#b3261e", "#e8c9a8", "#7c2d12"];
 
 function shortDay(key) {
     var parts = key.split("-");
@@ -1151,16 +1153,16 @@ function drawLineChart() {
                 {
                     label: "Sales",
                     data: salesData,
-                    borderColor: "#4f8a2f",
-                    backgroundColor: "rgba(106, 168, 58, 0.2)",
+                    borderColor: "#f78e55",
+                    backgroundColor: "rgba(247, 142, 85, 0.2)",
                     fill: true,
                     tension: 0.4
                 },
                 {
                     label: "Expenses",
                     data: expenseData,
-                    borderColor: "#f59e4b",
-                    backgroundColor: "rgba(245, 158, 75, 0.2)",
+                    borderColor: "#97663e",
+                    backgroundColor: "rgba(151, 102, 62, 0.2)",
                     fill: true,
                     tension: 0.4
                 }
@@ -1277,7 +1279,7 @@ function drawBarChart() {
             datasets: [{
                 label: "Sales (₱)",
                 data: data.values,
-                backgroundColor: "#f59e4b",
+                backgroundColor: "#f78e55",
                 borderRadius: 6
             }]
         },
@@ -1392,7 +1394,7 @@ function showDashboard() {
     }
     el("dashLow").innerHTML = low;
 
-    if (el("dashboard").style.display == "block" && chartsReady()) {
+    if (chartsReady()) {
         drawLineChart();
         drawDonutChart(categoryRows);
         drawBarChart();

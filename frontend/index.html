@@ -3,19 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restova | Restaurant Management System</title>
-    <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+    <title>Ate V's Panciteria | Restova</title>
+    <link rel="icon" href="icons/clientlogo.jpg" type="image/jpeg">
     <script src="guard.js"></script>
     <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="powered-by.css">
 </head>
 <body>
 
 <div class="app">
 
     <aside class="sidebar">
-        <div class="logo">
-            <img src="icons/logo.svg" alt="Restova logo">
-            <span>RESTOVA</span>
+        <div class="client-brand">
+            <div class="mini-logo">
+                <img src="icons/clientlogo.jpg" alt="Ate V's Panciteria">
+            </div>
+            <div class="client-title">Ate V's Panciteria</div>
+            <div class="sys-name">RESTOVA</div>
         </div>
 
         <nav>
@@ -53,6 +57,12 @@
             <b id="whoName"></b>
             <small id="whoRole"></small>
             <button type="button" class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="powered">
+            <span>Powered by</span>
+            <img src="icons/restovacollab.svg" alt="Restova">
+            <b>Restova</b>
         </div>
     </aside>
 
@@ -392,6 +402,8 @@
                             <strong id="orderChange">₱0.00</strong>
                         </div>
                     </div>
+                    <label for="receiptEmail">Receipt email (optional)</label>
+                    <input type="email" id="receiptEmail" placeholder="customer@email.com">
 
                     <button type="button" class="btn btn-orange" onclick="completeOrder()">Complete Order</button>
                 </div>
@@ -595,7 +607,7 @@
     </main>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="chart.umd.min.js"></script>
 <script src="java.js"></script>
 </body>
 </html>
